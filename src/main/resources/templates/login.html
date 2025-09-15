@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Login</title>
+    <!-- Bootstrap CSS CDN -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+    />
+    <style>
+        body {
+          background: linear-gradient(135deg, #0d6efd, #6610f2);
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .card {
+          border-radius: 1rem;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+    <body>
+    <div class="card p-4 p-md-5" style="max-width: 400px; width: 100%;">
+        <h2 class="mb-4 text-center">Login</h2>
+        <form method="post" th:action="@{/login}">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                        type="text"
+                        class="form-control"
+                        id="username"
+                        name="username"
+                        placeholder="Digite o seu username"
+                        required
+                />
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Senha</label>
+                <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Digite sua senha"
+                        required
+                />
+            </div>
+            <div class="mb-3 form-check">
+                <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="rememberMe"
+                />
+                <label class="form-check-label" for="rememberMe">
+                    Lembrar de mim
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                Entrar
+            </button>
+        </form>
+        <br/>
+        <hr/>
+        <a th:href="@{/oauth2/authorization/google}"
+           class="btn btn-primary w-100"
+        >
+            Entrar com Google
+        </a>
+    </div>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
